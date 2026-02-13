@@ -2,7 +2,10 @@
 <html lang="th">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <title>Valentine's Day Card</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Short+Stack&display=swap"
@@ -21,6 +24,10 @@
         --button-pink: #ff8c8c;
       }
 
+      * {
+        box-sizing: border-box; /* ป้องกันเนื้อหาล้นขอบ */
+      }
+
       body {
         margin: 0;
         padding: 0;
@@ -28,17 +35,18 @@
         justify-content: center;
         align-items: center;
         min-height: 100vh;
-        /* ใช้ min-height เพื่อให้รองรับหน้าจอที่สั้น */
+        min-height: -webkit-fill-available; /* แก้ปัญหาความสูงจอใน Safari มือถือ */
         background-color: var(--bg-color);
         font-family: "Fredoka One", cursive;
-        overflow-x: hidden; /* กันสกอล์บาร์แนวนอน */
+        overflow: hidden; /* ห้ามมีแถบเลื่อนเด็ดขาด */
         position: relative;
+        width: 100%;
       }
 
       /* --- พื้นหลังหัวใจลอย --- */
       .floating-heart {
         position: absolute;
-        bottom: -50px;
+        bottom: -10vh;
         pointer-events: none;
         animation: floatUp linear infinite;
         z-index: 0;
@@ -56,48 +64,51 @@
           opacity: 0.6;
         }
         100% {
-          transform: translateY(-110vh) rotate(360deg);
+          transform: translateY(-120vh) rotate(360deg);
           opacity: 0;
         }
       }
 
-      /* --- Container หลัก --- */
+      /* --- Container หลักที่ปรับขนาดตามจอ --- */
       .container {
         text-align: center;
         position: relative;
         z-index: 10;
-        width: 90%; /* ยืดหยุ่นตามความกว้างหน้าจอ */
-        max-width: 500px; /* ไม่ให้ใหญ่เกินไปในคอมพิวเตอร์ */
+        width: 100%;
+        max-width: 600px;
         padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
       }
 
       h1 {
         color: var(--pink-light);
-        font-size: clamp(
-          2.5rem,
-          10vw,
-          5rem
-        ); /* ปรับขนาดฟอนต์ตามหน้าจออัตโนมัติ */
-        margin: 0 0 10px 0;
+        /* ปรับขนาดตามความกว้างจอ (vw) แต่จำกัดขั้นต่ำและสูงสุด */
+        font-size: clamp(2.2rem, 12vw, 4.5rem);
+        margin: 0 0 5px 0;
         text-shadow: 2px 2px #fff;
-        transform: rotate(-5deg);
+        transform: rotate(-3deg);
+        line-height: 1.2;
       }
 
       h2 {
         font-family: "Short Stack", cursive;
         color: var(--pink-light);
-        font-size: clamp(1rem, 4vw, 1.5rem);
-        margin-bottom: 30px;
+        font-size: clamp(1rem, 4.5vw, 1.4rem);
+        margin: 0 0 25px 0;
+        padding: 0 10px;
       }
 
-      /* --- ซองจดหมาย --- */
+      /* --- ซองจดหมายแบบ Responsive --- */
       .envelope-wrapper {
         position: relative;
-        width: 100%;
-        max-width: 300px; /* ขนาดปกติในคอม */
-        aspect-ratio: 3 / 2; /* รักษาอัตราส่วนซองจดหมาย */
+        width: 70vw; /* กว้าง 70% ของหน้าจอ */
+        max-width: 300px; /* แต่ไม่เกิน 300px ในคอม */
+        aspect-ratio: 3 / 2; /* คงรูปทรง 3:2 เสมอ */
         background-color: #f2e8da;
-        margin: 0 auto 30px;
+        margin-bottom: 30px;
         border: 2px solid #c9b09a;
         display: flex;
         justify-content: center;
@@ -112,26 +123,27 @@
         background:
           linear-gradient(
               to top right,
-              transparent 49%,
+              transparent 49.5%,
               #a31d2d 50%,
-              transparent 51%
+              transparent 50.5%
             )
             0 0 / 100% 100% no-repeat,
           linear-gradient(
               to top left,
-              transparent 49%,
+              transparent 49.5%,
               #a31d2d 50%,
-              transparent 51%
+              transparent 50.5%
             )
             0 0 / 100% 100% no-repeat;
         opacity: 0.2;
       }
 
       .heart-icon {
-        font-size: clamp(2rem, 8vw, 3.5rem);
+        font-size: clamp(2rem, 15vw, 3.5rem);
         color: var(--red-heart);
         filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
         animation: beat 1.2s infinite;
+        z-index: 2;
       }
 
       @keyframes beat {
@@ -140,7 +152,7 @@
           transform: scale(1);
         }
         50% {
-          transform: scale(1.15);
+          transform: scale(1.1);
         }
       }
 
@@ -149,66 +161,76 @@
         background-color: var(--button-pink);
         color: white;
         border: none;
-        padding: 12px 20%; /* ใช้ % เพื่อให้ปุ่มกว้างพอดีมือ */
-        font-size: clamp(1.5rem, 6vw, 2rem);
+        padding: 12px clamp(40px, 15vw, 80px);
+        font-size: clamp(1.4rem, 6vw, 2rem);
         border-radius: 50px;
         cursor: pointer;
-        box-shadow: 0 8px 0 #e67373;
+        box-shadow: 0 6px 0 #e67373;
         transition: all 0.2s ease;
         font-family: "Short Stack", cursive;
         border: 3px solid #ffb3b3;
+        margin-top: 10px;
+        -webkit-tap-highlight-color: transparent; /* ลบสีฟ้าเวลาคลิกในมือถือ */
       }
 
       .open-button:active {
         box-shadow: 0 2px 0 #e67373;
-        transform: translateY(6px);
+        transform: translateY(4px);
       }
 
-      /* --- ตกแต่งคำโปรย (Responsive Positions) --- */
+      /* --- ตกแต่งคำโปรยรอบๆ --- */
       .sub-text {
         position: absolute;
         font-family: "Short Stack", cursive;
         color: var(--pink-light);
-        font-size: clamp(0.8rem, 3vw, 1.1rem);
+        font-size: clamp(0.75rem, 3.5vw, 1.1rem);
         width: max-content;
         z-index: -1;
+        line-height: 1.3;
       }
 
-      /* ปรับตำแหน่งคำโปรยให้รองรับหน้าจอมือถือ */
+      /* ปรับตำแหน่งให้กระจายตัวสวยงามทุกขนาดจอ */
       .pos-tl {
-        top: -20px;
-        left: -10px;
+        top: -5%;
+        left: -5%;
         transform: rotate(-10deg);
       }
       .pos-tr {
-        top: -20px;
-        right: -10px;
+        top: -5%;
+        right: -5%;
         transform: rotate(10deg);
         text-align: right;
       }
       .pos-bl {
-        bottom: 20px;
-        left: -20px;
+        bottom: -5%;
+        left: -5%;
         transform: rotate(-10deg);
       }
       .pos-br {
-        bottom: 20px;
-        right: -20px;
+        bottom: -5%;
+        right: -5%;
         transform: rotate(10deg);
         text-align: right;
       }
 
-      /* สำหรับหน้าจอขนาดเล็กมาก */
-      @media (max-width: 480px) {
-        .sub-text {
+      /* จัดการ layout สำหรับจอมือถือเล็กๆ หรือจอแนวตั้ง */
+      @media (max-width: 400px) {
+        .pos-tl,
+        .pos-tr,
+        .pos-bl,
+        .pos-br {
           position: relative;
-          display: inline-block;
-          margin: 10px;
           top: auto;
           left: auto;
           right: auto;
           bottom: auto;
           transform: none;
+          margin: 5px;
+          display: inline-block;
+          font-size: 0.9rem;
+        }
+        .container {
+          padding: 10px;
         }
       }
     </style>
@@ -227,34 +249,38 @@
 
       <button class="open-button">open</button>
 
-      <div style="margin-top: 20px">
-        <div class="sub-text pos-bl">I Love<br />You</div>
-        <div class="sub-text pos-br">Be My<br />Valentine</div>
-      </div>
+      <div class="sub-text pos-bl">I Love<br />You</div>
+      <div class="sub-text pos-br">Be My<br />Valentine</div>
     </div>
 
     <script>
+      // ฟังก์ชันสร้างหัวใจลอย (ใช้หน่วย vh/vw เพื่อความแม่นยำทุกขนาดจอ)
       function createFloatingHeart() {
         const heart = document.createElement("i");
         heart.classList.add("fa-solid", "fa-heart", "floating-heart");
         heart.style.left = Math.random() * 100 + "vw";
+
         const size = Math.random() * 1.5 + 0.8;
         heart.style.fontSize = size + "rem";
+
         const duration = Math.random() * 4 + 4;
         heart.style.animationDuration = duration + "s";
+
         const colors = ["#ff9999", "#ffb3b3", "#ff8c8c", "#a31d2d"];
         heart.style.color = colors[Math.floor(Math.random() * colors.length)];
         heart.style.opacity = Math.random() * 0.4 + 0.3;
+
         document.body.appendChild(heart);
         setTimeout(() => {
           heart.remove();
         }, duration * 1000);
       }
 
-      setInterval(createFloatingHeart, 600);
+      // ลดความถี่ลงเล็กน้อยเพื่อความลื่นไหลบนมือถือรุ่นเก่า
+      setInterval(createFloatingHeart, 800);
 
       document.querySelector(".open-button").addEventListener("click", () => {
-        document.body.style.transition = "opacity 0.5s";
+        document.body.style.transition = "opacity 0.5s ease";
         document.body.style.opacity = "0";
         setTimeout(() => {
           window.location.href = "Surprise.html";
