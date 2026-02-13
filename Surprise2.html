@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fff7cd;
+            --pink-light: #FFB7B2;
+            --pink-hot: #FF9EAA;
+            --red-main: #FF5D5D;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-cream);
+            font-family: 'Itim', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- พื้นหลังลูกโป่งหัวใจ --- */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--pink-hot);
+            border-radius: 50% 50% 0 0;
+            transform: rotate(-45deg);
+            animation: floatUp 8s linear infinite;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        .balloon::before, .balloon::after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+        .balloon::before { top: -20px; left: 0; }
+        .balloon::after { left: 20px; top: 0; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-45deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) rotate(-45deg); opacity: 0; }
+        }
+
+        /* --- กล่องของขวัญ --- */
+        .gift-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+            z-index: 10;
+            transition: transform 0.3s;
+        }
+
+        .gift-box {
+            position: absolute;
+            bottom: 0;
+            width: 200px;
+            height: 150px;
+            background-color: var(--pink-light);
+            border: 4px solid #fff;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            z-index: 12;
+        }
+
+        .gift-box::after {
+            content: "";
+            width: 40px;
+            height: 100%;
+            background-color: var(--red-main);
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 20px;
+            width: 220px;
+            height: 50px;
+            background-color: var(--pink-hot);
+            border: 4px solid #fff;
+            border-radius: 10px;
+            left: -10px;
+            z-index: 13;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .gift-lid::before {
+            content: "🎀";
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+        }
+
+        .surprise-image {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translate(-50%, 0) scale(0);
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border: 8px solid white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 11;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gift-container.open .gift-lid {
+            transform: translateY(-150px) rotate(-15deg);
+            opacity: 0;
+        }
+
+        .gift-container.open .surprise-image {
+            transform: translate(-50%, -200px) scale(1.5);
+        }
+
+        /* ข้อความประกอบ */
+        .message {
+            margin-top: 50px;
+            color: var(--red-main);
+            font-size: 2.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        /* --- ปุ่มย้อนกลับ --- */
+        .back-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: white;
+            color: var(--red-main);
+            border: 2px solid var(--red-main);
+            border-radius: 50px;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 18px;
+            display: none; /* ซ่อนไว้ก่อนจนกว่าจะเปิดกล่อง */
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: var(--red-main);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .gift-container.open ~ .back-btn {
+            display: block; /* แสดงปุ่มเมื่อกล่องถูกเปิด */
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gift-container" onclick="openGift()">
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+        <img src="valentine.jpg" alt="Surprise" class="surprise-image" id="photo">
+    </div>
+
+    <div class="message">
+        ขอจองไว้ก่อนนะ อย่าพึ่งมีใครละ ❤️
+    </div>
+
+    <a href="index.html" class="back-btn">⬅️ กลับไปอ่านจดหมาย</a>
+
+    <script>
+        function openGift() {
+            const container = document.querySelector('.gift-container');
+            container.classList.toggle('open');
+            
+            if(container.classList.contains('open')) {
+                createConfetti();
+            }
+        }
+
+        function createBalloons() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.backgroundColor = ["#FFB7B2", "#FF9EAA", "#FF5D5D"][Math.floor(Math.random()*3)];
+            balloon.style.animationDuration = (Math.random() * 4 + 6) + "s";
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 8000);
+        }
+        setInterval(createBalloons, 600);
+
+        function createConfetti() {
+            for(let i=0; i<20; i++) {
+                const conf = document.createElement('div');
+                conf.innerText = "❤️";
+                conf.style.position = "absolute";
+                conf.style.left = "50%";
+                conf.style.top = "50%";
+                conf.style.zIndex = "15";
+                conf.style.transition = "all 1s ease-out";
+                document.body.appendChild(conf);
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 100 + Math.random() * 200;
+                
+                setTimeout(() => {
+                    conf.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) rotate(${Math.random()*360}deg)`;
+                    conf.style.opacity = "0";
+                }, 10);
+                setTimeout(() => conf.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>

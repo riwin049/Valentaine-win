@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Letter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #fff7cd;
+            background-image: url('image_da5ec6.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            font-family: 'Itim', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- จดหมายรัก --- */
+        .letter-container {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 80%;
+            text-align: center;
+            border: 5px solid #FF9EAA;
+            position: relative;
+            z-index: 100;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .letter-container h1 {
+            color: #D64658;
+            font-family: 'Pacifico', cursive;
+            margin-bottom: 15px;
+        }
+
+        .letter-content {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #555;
+            min-height: 100px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ปุ่มควบคุมเพลง --- */
+        .music-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #FF9EAA;
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            z-index: 200;
+            font-size: 16px;
+            color: #FF5D5D;
+            transition: all 0.3s;
+        }
+
+        /* --- ปุ่มหน้าถัดไป --- */
+        .next-btn {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, #FFB7B2, #FF9EAA);
+            color: white;
+            border: 3px solid white;
+            border-radius: 35px;
+            padding: 12px 35px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 200;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 158, 170, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 158, 170, 0.6);
+            background: linear-gradient(135deg, #FF9EAA, #FF5D5D);
+        }
+
+        /* --- เอฟเฟกต์ลูกโป่งหัวใจ --- */
+        .heart-balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 30px;
+            height: 30px;
+            animation: float 6s ease-in infinite;
+            transform: rotate(-45deg);
+            z-index: 50;
+        }
+
+        .heart-balloon::before, .heart-balloon::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: inherit;
+        }
+        .heart-balloon::before { top: -15px; left: 0; }
+        .heart-balloon::after { left: 15px; top: 0; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(-45deg) scale(1); opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="startOnFirstClick()">
+
+    <audio id="bgMusic" loop>
+        <source src="valentine.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-control" onclick="event.stopPropagation(); toggleMusic()">🎵 เล่นเพลง</button>
+
+    <div class="letter-container">
+        <h1>Happy Valentine's!</h1>
+        <div class="letter-content" id="typewriter"></div>
+        <p style="font-size: 24px; margin-top: 15px;">❤️</p>
+    </div>
+
+    <div id="balloon-container"></div>
+
+    <a href="Surprise2.html" class="next-btn">
+        หน้าถัดไป <span>🎁</span>
+    </a>
+
+    <script>
+        const text = "สุขสันต์วันแห่งความรักนะ... ขอบคุณที่ให้โอกาศเราได้กลับมาอีกครั้ง เราจะทำให้เธอไม่เสียใจอีก ขอให้ทุกวันของเราเป็นวันที่มีแต่รอยยิ้มนะ ชอบที่สุดเลย! ❤️";
+        let index = 0;
+        function typeWriter() {
+            if (index < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.querySelector('.music-control');
+        let isPlaying = false;
+        let hasStarted = false;
+
+        function startOnFirstClick() {
+            if (!hasStarted) {
+                playMusic();
+                typeWriter();
+                hasStarted = true;
+            }
+        }
+
+        function playMusic() {
+            music.play().then(() => {
+                isPlaying = true;
+                musicBtn.innerText = "⏸ หยุดเพลง";
+                musicBtn.style.background = "#FF9EAA";
+                musicBtn.style.color = "white";
+            }).catch(e => console.log("Audio blocked"));
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerText = "🎵 เล่นเพลง";
+                musicBtn.style.background = "rgba(255, 255, 255, 0.8)";
+                musicBtn.style.color = "#FF5D5D";
+            } else {
+                playMusic();
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function createBalloon() {
+            const container = document.getElementById('balloon-container');
+            if(!container) return;
+            const balloon = document.createElement('div');
+            balloon.classList.add('heart-balloon');
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = Math.random() * 3 + 4 + 's';
+            const colors = ['#FF5D5D', '#FF9EAA', '#FFB7B2', '#FF85A2'];
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            container.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 7000);
+        }
+        setInterval(createBalloon, 400);
+    </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine's Day Card</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Short+Stack&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg-color: #fff7cd;
+        --pink-light: #ff9999;
+        --red-heart: #a31d2d;
+        --button-pink: #ff8c8c;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: var(--bg-color);
+        font-family: "Fredoka One", cursive;
+        overflow: hidden;
+        position: relative; /* เพื่อให้ลูกโป่งลอยอยู่ด้านหลัง */
+      }
+
+      /* --- ระบบพื้นหลังหัวใจลอย --- */
+      .floating-heart {
+        position: absolute;
+        bottom: -50px;
+        color: var(--pink-light);
+        opacity: 0.6;
+        pointer-events: none;
+        animation: floatUp linear infinite;
+        z-index: 0;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .container {
+        text-align: center;
+        position: relative;
+        z-index: 10; /* ให้เนื้อหาอยู่เหนือหัวใจที่ลอย */
+      }
+
+      h1 {
+        color: var(--pink-light);
+        font-size: 5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px #fff;
+        transform: rotate(-5deg);
+      }
+
+      .envelope-wrapper {
+        position: relative;
+        width: 300px;
+        height: 200px;
+        background-color: #f2e8da;
+        margin: 0 auto 40px;
+        border: 2px solid #c9b09a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .envelope-wrapper::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top right, transparent 49%, #a31d2d 50%, transparent 51%) 0 0 / 100% 100% no-repeat,
+                    linear-gradient(to top left, transparent 49%, #a31d2d 50%, transparent 51%) 0 0 / 100% 100% no-repeat;
+        opacity: 0.3;
+      }
+
+      .heart-icon {
+        position: absolute;
+        font-size: 3rem;
+        color: var(--red-heart);
+        z-index: 2;
+        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+        animation: beat 1.2s infinite;
+      }
+
+      @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+
+      .open-button {
+        background-color: var(--button-pink);
+        color: white; /* เปลี่ยนเป็นสีขาวให้อ่านง่ายขึ้น */
+        border: none;
+        padding: 15px 60px;
+        font-size: 2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 8px 0 #e67373, 0 15px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s ease;
+        font-family: "Short Stack", cursive;
+        border: 3px solid #ffb3b3;
+      }
+
+      .open-button:active {
+        box-shadow: 0 2px 0 #e67373;
+        transform: translateY(6px);
+      }
+
+      .sub-text {
+        position: absolute;
+        font-family: "Short Stack", cursive;
+        color: var(--pink-light);
+        font-size: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Valentine's Day</h1>
+      <h2 style="font-family: 'Short Stack', cursive; color: var(--pink-light); margin-bottom: 40px;">
+        Will you be my Valentine?
+      </h2>
+      
+      <div class="sub-text" style="top: -50px; left: -100px; transform: rotate(-10deg)">
+        Sweetest Day<br />of the Year
+      </div>
+      <div class="sub-text" style="top: -50px; right: -100px; transform: rotate(10deg)">
+        💌 <br />You make my day.
+      </div>
+
+      <div class="envelope-wrapper">
+        <i class="fa-solid fa-heart heart-icon"></i>
+      </div>
+
+      <button class="open-button">open</button>
+
+      <div class="sub-text" style="bottom: -50px; left: -100px; transform: rotate(-10deg)">I Love<br />You</div>
+      <div class="sub-text" style="bottom: -50px; right: -100px; transform: rotate(10deg)">
+        Be My<br />Valentine
+      </div>
+    </div>
+
+    <script>
+      // 1. ฟังก์ชันสร้างหัวใจลอยพื้นหลัง
+      function createFloatingHeart() {
+        const heart = document.createElement("i");
+        heart.classList.add("fa-solid", "fa-heart", "floating-heart");
+        
+        // สุ่มตำแหน่งแนวนอน
+        heart.style.left = Math.random() * 100 + "vw";
+        
+        // สุ่มขนาด (1rem - 3rem)
+        const size = Math.random() * 2 + 1;
+        heart.style.fontSize = size + "rem";
+        
+        // สุ่มระยะเวลาลอย (5s - 10s)
+        const duration = Math.random() * 5 + 5;
+        heart.style.animationDuration = duration + "s";
+        
+        // สุ่มสีโทนชมพู/แดง
+        const colors = ["#ff9999", "#ffb3b3", "#ff8c8c", "#a31d2d"];
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        // สุ่มความโปร่งใส
+        heart.style.opacity = Math.random() * 0.5 + 0.2;
+
+        document.body.appendChild(heart);
+
+        // ลบหัวใจเมื่อจบ Animation
+        setTimeout(() => {
+          heart.remove();
+        }, duration * 1000);
+      }
+
+      // สร้างหัวใจทุกๆ 500ms
+      setInterval(createFloatingHeart, 500);
+
+      // 2. เมื่อกดปุ่มไปหน้าถัดไป
+      document.querySelector(".open-button").addEventListener("click", () => {
+        // คุณสามารถใส่เอฟเฟกต์ Fade Out ก่อนเปลี่ยนหน้าได้ที่นี่
+        document.body.style.transition = "opacity 0.5s";
+        document.body.style.opacity = "0";
+        setTimeout(() => {
+          window.location.href = "Surprise.html";
+        }, 500);
+      });
+    </script>
+  </body>
+</html>
